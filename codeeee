@@ -1,0 +1,209 @@
+//движение
+//удалить, если не пользуешься
+void setup()
+{
+    //правый
+    pinMode(5, OUTPUT);
+    pinMode(6, OUTPUT);
+    //левый
+    pinMode(9, OUTPUT);
+    pinMode(10, OUTPUT);
+    
+}
+void forward(int t)
+{
+//вперед
+ digitalWrite(5, 1);
+ digitalWrite(6, 0);
+ digitalWrite(9, 1);
+ digitalWrite(10, 0);
+ delay(t/16);
+}
+
+void backward(int t)
+{
+//назад
+ digitalWrite(5, 0);
+ digitalWrite(6, 1);
+ digitalWrite(9, 0);
+ digitalWrite(10, 1);
+ delay(t/16);
+}
+
+void stop(int t)
+{
+//стоп
+digitalWrite(5, 0);
+digitalWrite(6, 0);
+digitalWrite(9, 0);
+digitalWrite(10, 0);
+delay(t/16);
+}
+
+void left(int t)
+{
+//налево
+ digitalWrite(5, 1);
+ digitalWrite(6, 0);
+ digitalWrite(9, 0);
+ digitalWrite(10, 1);
+ delay(t/16);
+}
+
+void right(int t)
+{
+//направо
+ digitalWrite(5, 0);
+ digitalWrite(6, 1);
+ digitalWrite(9, 1);
+ digitalWrite(10, 0);
+ delay(t/16);
+}
+
+void loop()
+{
+forward (1000);
+stop(1000);
+}
+
+
+
+
+
+
+/*
+//светодиоды
+//удалить, если не пользуешься
+void setup() {
+Serial.begin (9600);
+ pinMode(7, OUTPUT);  // Настраиваем пин 7 как выход 
+    pinMode(8, OUTPUT);  // Настраиваем пин 8 как выход 
+     pinMode(13, OUTPUT);  // Настраиваем пин 13 как выход
+}
+void ledL(int time) {
+// левый поворотник
+     for (int i = 0; i < 3; i++) {
+digitalWrite(7, HIGH);  // Включаем светодиод
+    delay(time/16);
+digitalWrite(7, LOW);  // Выключаем светодиод
+    delay(time/16);
+}
+}
+void ledR(int time) {
+// правый поворотник
+     for (int i = 0; i < 3; i++) {
+digitalWrite(8, HIGH);  // Включаем светодиод
+    delay(time/16);
+digitalWrite(8, LOW);  // Включаем светодиод
+    delay(time/16);
+}
+}
+void ledLR(int time) {
+// аварийная сигнализация
+     for (int i = 0; i < 3; i++) {
+digitalWrite(7, HIGH);  // Включаем светодиод
+digitalWrite(8, HIGH);  // Включаем светодиод
+    delay(time/16);
+digitalWrite(7, LOW);  // Включаем светодиод
+digitalWrite(8, LOW);  // Включаем светодиод
+    delay(time/16);
+}
+}
+void loop() {
+ledR(500); // Включаем правый поворотник
+ledL(500); // Включаем левый поворотник
+ledLR(500);// Включаем аварийную сигнализацию
+
+digitalWrite(13, HIGH);
+delay(4000/16);
+digitalWrite(13, LOW);
+ //включаем два красных светодиода (STOP сигнал) на 4 с.
+      while (true)
+        {
+        } //бесконечный цикл ожидания
+}
+
+
+
+
+
+
+
+
+
+
+
+
+//с датчиками
+//удалить, если не пользуешься
+#define trig1 5
+#define echo1 32 //переменные связанные с платой 
+#define trig2 2
+#define echo2 33
+#define trig3 3                                                                                                  
+#define echo3 31
+const int motorPinOne1 = 6; //вызов глобальных переменных 
+const int motorPinTwo1 = 7;
+const int motorPinOne2 = 46;
+const int motorPinTwo2 = 45;
+
+unsigned int time_us1=0;
+unsigned int distance_sm1=0;
+
+unsigned int time_us2=0;
+unsigned int distance_sm2=0;
+
+unsigned int time_us3=0;
+unsigned int distance_sm3=0;
+
+void setup() {
+  pinMode(trig1, OUTPUT);
+  pinMode(echo1, INPUT);
+  pinMode(trig2, OUTPUT);
+  pinMode(echo2, INPUT); 
+  pinMode(trig3, OUTPUT);
+  pinMode(echo3, INPUT); 
+  pinMode(6, OUTPUT); //задаем состояние pin'а
+  pinMode(7, OUTPUT);
+  pinMode(46, OUTPUT);
+  pinMode(45, OUTPUT);
+  Serial.begin(9600);
+
+}
+
+void loop() {
+  digitalWrite(trig1,HIGH);
+  delayMicroseconds(10);
+  digitalWrite(trig1,LOW);
+
+
+  time_us1=pulseIn(echo1,HIGH,50000);
+  distance_sm1=time_us1/58;
+
+  Serial.println(distance_sm1);
+  if (distance_sm1>=10) {  
+      if (distance_sm1>=50) {
+      digitalWrite(motorPinOne1, HIGH);
+      digitalWrite(motorPinTwo1, LOW);
+      digitalWrite(motorPinOne2, LOW);
+      digitalWrite(motorPinTwo2, HIGH);
+      delay(500);
+      }
+    else {
+      digitalWrite(motorPinOne1, HIGH);
+      digitalWrite(motorPinTwo1, LOW);
+      digitalWrite(motorPinOne2, LOW);
+      digitalWrite(motorPinTwo2, LOW);
+      delay(500);
+  }}
+  else 
+    { digitalWrite(motorPinOne1, LOW);
+      digitalWrite(motorPinTwo1, LOW);
+      digitalWrite(motorPinOne2, LOW);
+      digitalWrite(motorPinTwo2, LOW);
+      delay(500);
+
+  }
+
+}
+*/
